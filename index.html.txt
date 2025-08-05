@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Water Treatment Laboratory</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .water-animation {
+            animation: wave 3s ease-in-out infinite;
+        }
+        @keyframes wave {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .parameter-card:hover {
+            transform: translateY(-5px);
+            transition: all 0.3s ease;
+        }
+        .detail-section {
+            display: none;
+        }
+        .detail-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg">
+    <!-- Home Page -->
+    <div id="homePage" class="min-h-screen flex items-center justify-center p-8">
+        <div class="text-center text-white max-w-4xl mx-auto">
+            <div class="water-animation mb-8">
+                <svg class="w-32 h-32 mx-auto mb-6" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="40" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2"/>
+                    <path d="M30 50 Q40 30 50 50 Q60 70 70 50" stroke="white" stroke-width="3" fill="none"/>
+                    <circle cx="35" cy="45" r="3" fill="white" opacity="0.7"/>
+                    <circle cx="55" cy="55" r="2" fill="white" opacity="0.5"/>
+                    <circle cx="65" cy="40" r="2.5" fill="white" opacity="0.6"/>
+                </svg>
+            </div>
+            <h1 class="text-5xl font-bold mb-4">Virtual Water Treatment Laboratory</h1>
+            <p class="text-xl mb-8 opacity-90">Explore comprehensive water quality analysis and testing procedures</p>
+            <p class="text-lg mb-12 opacity-80 max-w-2xl mx-auto">
+                Welcome to our state-of-the-art virtual laboratory where you can learn about various water parameters, 
+                testing procedures, and analytical methods used in water treatment processes.
+            </p>
+            <button onclick="showParametersPage()" 
+                    class="bg-white text-purple-700 px-12 py-4 rounded-full text-xl font-semibold hover:bg-gray-100 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                🔬 Enter the Lab
+            </button>
+        </div>
+    </div>
+
+    <!-- Parameters List Page -->
+    <div id="parametersPage" class="min-h-screen p-8 hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <button onclick="showHomePage()" class="absolute top-8 left-8 bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← Back to Home
+                </button>
+                <h1 class="text-4xl font-bold text-white mb-4">Water Quality Parameters</h1>
+                <p class="text-xl text-white opacity-90">Select a parameter to explore detailed analysis procedures</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('nitrate')">
+                    <div class="text-3xl mb-4">🧪</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Nitrate (NO₃⁻)</h3>
+                    <p class="text-gray-600">Essential nutrient analysis for water quality assessment</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('phosphate')">
+                    <div class="text-3xl mb-4">⚗️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Phosphate (PO₄³⁻)</h3>
+                    <p class="text-gray-600">Key indicator of eutrophication potential</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('sulfate')">
+                    <div class="text-3xl mb-4">🔬</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Sulfate (SO₄²⁻)</h3>
+                    <p class="text-gray-600">Important for taste and corrosion assessment</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('chloride')">
+                    <div class="text-3xl mb-4">💧</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Chloride (Cl⁻)</h3>
+                    <p class="text-gray-600">Salinity and contamination indicator</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('conductivity')">
+                    <div class="text-3xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Conductivity</h3>
+                    <p class="text-gray-600">Measure of dissolved ionic substances</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('ph')">
+                    <div class="text-3xl mb-4">🌡️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">pH Level</h3>
+                    <p class="text-gray-600">Acidity and alkalinity measurement</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('turbidity')">
+                    <div class="text-3xl mb-4">🌫️</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Turbidity</h3>
+                    <p class="text-gray-600">Clarity and suspended particles analysis</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('hardness')">
+                    <div class="text-3xl mb-4">💎</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Total Hardness</h3>
+                    <p class="text-gray-600">Calcium and magnesium content measurement</p>
+                </div>
+                
+                <div class="parameter-card bg-white rounded-xl p-6 shadow-lg cursor-pointer" onclick="showParameterDetails('alkalinity')">
+                    <div class="text-3xl mb-4">🧬</div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-2">Alkalinity</h3>
+                    <p class="text-gray-600">Buffer capacity and pH stability indicator</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parameter Details Page -->
+    <div id="parameterDetailsPage" class="min-h-screen p-8 hidden">
+        <div class="max-w-6xl mx-auto">
+            <div class="mb-8">
+                <button onclick="showParametersPage()" class="bg-white bg-opacity-20 text-white px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all mb-4">
+                    ← Back to Parameters
+                </button>
+                <h1 id="parameterTitle" class="text-4xl font-bold text-white mb-4"></h1>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
+                <button onclick="showDetail('principle')" class="detail-btn bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-all">
+                    📚 Principle
+                </button>
+                <button onclick="showDetail('procedure')" class="detail-btn bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-all">
+                    📋 Procedure
+                </button>
+                <button onclick="showDetail('significance')" class="detail-btn bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition-all">
+                    ⭐ Significance
+                </button>
+                <button onclick="showDetail('calculation')" class="detail-btn bg-orange-600 text-white px-6 py-3 rounded-lg hover:bg-orange-700 transition-all">
+                    🧮 Calculation
+                </button>
+                <button onclick="showDetail('viva')" class="detail-btn bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 transition-all">
+                    ❓ Viva Questions
+                </button>
+            </div>
+            
+            <div class="bg-white rounded-xl p-8 shadow-lg">
+                <div id="detailContent" class="text-gray-800">
+                    <p class="text-lg text-gray-600">Select a section above to view detailed information about this parameter.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentParameter = '';
+        
+        const parameterData = {
+            nitrate: {
+                title: 'Nitrate (NO₃⁻) Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Nitrate Analysis</h3>
+                    <p class="mb-4">Nitrate determination is based on the reduction of nitrate to nitrite by cadmium, followed by diazotization with sulfanilamide and coupling with N-(1-naphthyl)-ethylenediamine dihydrochloride to form a colored azo dye.</p>
+                    <p class="mb-4">The intensity of the pink color formed is proportional to the nitrate concentration and is measured spectrophotometrically at 543 nm.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reaction:</strong><br>
+                        NO₃⁻ + Cd → NO₂⁻ + Cd²⁺<br>
+                        NO₂⁻ + Sulfanilamide → Diazonium compound<br>
+                        Diazonium compound + NEDD → Pink azo dye
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Nitrate Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Nitrate Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                            <!-- Example embed code structure:
+                            <iframe width="100%" height="315" src="YOUR_VIDEO_URL" 
+                                    frameborder="0" allowfullscreen class="rounded-lg mt-4"></iframe>
+                            -->
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Collect water sample in clean, sterilized bottle</li>
+                        <li>Filter the sample through 0.45 μm membrane filter if turbid</li>
+                        <li>Take 50 mL of filtered sample in a conical flask</li>
+                        <li>Add 1 mL of cadmium reduction solution and mix well</li>
+                        <li>Allow to stand for 10 minutes for complete reduction</li>
+                        <li>Add 1 mL of sulfanilamide solution and mix</li>
+                        <li>Wait for 5 minutes, then add 1 mL of NEDD solution</li>
+                        <li>Allow color development for 15 minutes</li>
+                        <li>Measure absorbance at 543 nm using spectrophotometer</li>
+                        <li>Compare with standard curve to determine concentration</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Nitrate Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Health Impact:</strong> High nitrate levels can cause methemoglobinemia (blue baby syndrome) in infants</li>
+                        <li><strong>Environmental Indicator:</strong> Indicates agricultural runoff and sewage contamination</li>
+                        <li><strong>Eutrophication:</strong> Excess nitrates lead to algal blooms and oxygen depletion</li>
+                        <li><strong>Drinking Water Standards:</strong> WHO guideline: 50 mg/L as NO₃⁻ or 11.3 mg/L as NO₃⁻-N</li>
+                        <li><strong>Treatment Efficiency:</strong> Monitors effectiveness of biological nutrient removal processes</li>
+                        <li><strong>Groundwater Quality:</strong> Indicates contamination from fertilizers and septic systems</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Nitrate Concentration</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Nitrate (mg/L) = (Absorbance - Blank) × Slope × Dilution Factor
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Absorbance = Reading from spectrophotometer at 543 nm</li>
+                            <li>Blank = Absorbance of distilled water</li>
+                            <li>Slope = From calibration curve (mg/L per absorbance unit)</li>
+                            <li>Dilution Factor = If sample was diluted</li>
+                        </ul>
+                        <p class="mt-4"><strong>Example:</strong></p>
+                        <p class="bg-blue-50 p-3 rounded">
+                            If Absorbance = 0.245, Blank = 0.003, Slope = 45.2 mg/L per unit<br>
+                            Nitrate = (0.245 - 0.003) × 45.2 × 1 = 10.94 mg/L
+                        </p>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Nitrate Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What is the principle behind nitrate determination?</p>
+                            <p class="mt-2">A: Nitrate is reduced to nitrite by cadmium, then forms a colored azo dye complex that can be measured spectrophotometrically.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: Why is cadmium used in nitrate analysis?</p>
+                            <p class="mt-2">A: Cadmium acts as a reducing agent to convert nitrate (NO₃⁻) to nitrite (NO₂⁻), which is necessary for color development.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What are the health effects of high nitrate in drinking water?</p>
+                            <p class="mt-2">A: High nitrates can cause methemoglobinemia in infants, reducing oxygen-carrying capacity of blood.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What is the WHO guideline value for nitrate in drinking water?</p>
+                            <p class="mt-2">A: 50 mg/L as NO₃⁻ or 11.3 mg/L as NO₃⁻-N.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What wavelength is used for nitrate measurement?</p>
+                            <p class="mt-2">A: 543 nm, which corresponds to the maximum absorption of the pink azo dye formed.</p>
+                        </div>
+                    </div>
+                `
+            },
+            phosphate: {
+                title: 'Phosphate (PO₄³⁻) Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Phosphate Analysis</h3>
+                    <p class="mb-4">Phosphate analysis is based on the formation of molybdophosphoric acid when orthophosphate reacts with molybdate in acidic solution. This complex is then reduced to form molybdenum blue, which is measured spectrophotometrically.</p>
+                    <p class="mb-4">The intensity of the blue color is directly proportional to the phosphate concentration and is measured at 880 nm wavelength.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reaction:</strong><br>
+                        PO₄³⁻ + 12MoO₄²⁻ + 24H⁺ → H₃PO₄·12MoO₃ + 12H₂O<br>
+                        H₃PO₄·12MoO₃ + Reducing agent → Molybdenum blue complex
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Phosphate Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Phosphate Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Collect water sample in acid-washed plastic bottles</li>
+                        <li>Filter sample through 0.45 μm filter if necessary</li>
+                        <li>Take 50 mL of sample in a volumetric flask</li>
+                        <li>Add 1 mL of molybdate reagent and mix thoroughly</li>
+                        <li>Add 0.5 mL of ascorbic acid solution as reducing agent</li>
+                        <li>Mix well and allow to stand for 10 minutes for color development</li>
+                        <li>Measure absorbance at 880 nm using spectrophotometer</li>
+                        <li>Prepare blank with distilled water following same procedure</li>
+                        <li>Calculate concentration using calibration curve</li>
+                        <li>Report results as mg/L PO₄³⁻-P</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Phosphate Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Eutrophication Control:</strong> Primary limiting nutrient in freshwater systems</li>
+                        <li><strong>Algal Growth:</strong> Excess phosphates cause harmful algal blooms</li>
+                        <li><strong>Water Treatment:</strong> Monitors phosphorus removal efficiency</li>
+                        <li><strong>Agricultural Impact:</strong> Indicates fertilizer runoff from farmlands</li>
+                        <li><strong>Detergent Pollution:</strong> Historical indicator of detergent contamination</li>
+                        <li><strong>Ecosystem Health:</strong> Critical for maintaining aquatic ecosystem balance</li>
+                        <li><strong>Regulatory Compliance:</strong> Many regions have strict phosphate discharge limits</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Phosphate Concentration</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Phosphate (mg/L as PO₄³⁻-P) = (Absorbance - Blank) × Factor
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>Absorbance = Reading at 880 nm</li>
+                            <li>Blank = Absorbance of reagent blank</li>
+                            <li>Factor = Slope from calibration curve (mg/L per absorbance unit)</li>
+                        </ul>
+                        <p class="mt-4"><strong>Conversion:</strong></p>
+                        <p class="bg-blue-50 p-3 rounded">
+                            PO₄³⁻-P (mg/L) × 3.066 = PO₄³⁻ (mg/L)<br>
+                            Example: If PO₄³⁻-P = 2.5 mg/L, then PO₄³⁻ = 7.67 mg/L
+                        </p>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Phosphate Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: Why is phosphate considered a limiting nutrient?</p>
+                            <p class="mt-2">A: Phosphate is often the least available nutrient in freshwater systems, so its concentration controls algal growth and eutrophication.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: What is the role of molybdate in phosphate analysis?</p>
+                            <p class="mt-2">A: Molybdate reacts with orthophosphate to form molybdophosphoric acid, which is then reduced to form the measurable blue complex.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: Why is ascorbic acid used in the procedure?</p>
+                            <p class="mt-2">A: Ascorbic acid acts as a reducing agent to convert the molybdophosphoric acid to the blue molybdenum complex.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What wavelength is used for phosphate measurement?</p>
+                            <p class="mt-2">A: 880 nm, which corresponds to the maximum absorption of the molybdenum blue complex.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What are typical phosphate levels in natural waters?</p>
+                            <p class="mt-2">A: Natural waters typically contain 0.01-0.1 mg/L PO₄³⁻-P, while polluted waters may exceed 1 mg/L.</p>
+                        </div>
+                    </div>
+                `
+            },
+            sulfate: {
+                title: 'Sulfate (SO₄²⁻) Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Sulfate Analysis</h3>
+                    <p class="mb-4">Sulfate determination is based on the precipitation of sulfate ions with barium chloride in acidic solution to form barium sulfate crystals. The turbidity produced is proportional to the sulfate concentration.</p>
+                    <p class="mb-4">The method can be performed gravimetrically or turbidimetrically. The turbidimetric method measures the light scattering at 420 nm wavelength.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reaction:</strong><br>
+                        SO₄²⁻ + Ba²⁺ → BaSO₄ ↓ (white precipitate)<br>
+                        The turbidity is measured spectrophotometrically
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Sulfate Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Sulfate Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Collect water sample in clean plastic bottles</li>
+                        <li>Filter sample if turbid using 0.45 μm membrane filter</li>
+                        <li>Take 100 mL of sample in a beaker</li>
+                        <li>Add 5 mL of conditioning reagent (HCl + glycerol)</li>
+                        <li>Mix thoroughly and add 1 spoonful of BaCl₂ crystals</li>
+                        <li>Stir vigorously for 1 minute to ensure complete mixing</li>
+                        <li>Allow to stand for 4 minutes for stabilization</li>
+                        <li>Measure turbidity at 420 nm within 5 minutes</li>
+                        <li>Prepare standards and blank following same procedure</li>
+                        <li>Calculate concentration from calibration curve</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Sulfate Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Taste and Odor:</strong> High sulfate levels cause bitter taste and laxative effects</li>
+                        <li><strong>Corrosion:</strong> Sulfates contribute to concrete and metal corrosion</li>
+                        <li><strong>Health Effects:</strong> Excessive sulfate causes gastrointestinal distress</li>
+                        <li><strong>Industrial Indicator:</strong> High levels indicate industrial pollution</li>
+                        <li><strong>Natural Occurrence:</strong> Present in groundwater from gypsum and pyrite dissolution</li>
+                        <li><strong>WHO Guidelines:</strong> No health-based guideline, but 250 mg/L for taste</li>
+                        <li><strong>Sewage Treatment:</strong> Monitors sulfate reduction in anaerobic processes</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Sulfate Concentration</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Turbidimetric Method Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Sulfate (mg/L) = (Turbidity reading - Blank) × Factor
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Gravimetric Method Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            SO₄²⁻ (mg/L) = [(Weight of BaSO₄ × 0.4116) / Sample volume (L)] × 1000
+                        </p>
+                        <p class="mt-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>0.4116 = Conversion factor (MW of SO₄²⁻ / MW of BaSO₄)</li>
+                            <li>Factor = From calibration curve for turbidimetric method</li>
+                        </ul>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Sulfate Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: Why is barium chloride used in sulfate analysis?</p>
+                            <p class="mt-2">A: Barium chloride reacts with sulfate to form insoluble barium sulfate precipitate, which can be measured gravimetrically or turbidimetrically.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: What is the purpose of conditioning reagent?</p>
+                            <p class="mt-2">A: Conditioning reagent (HCl + glycerol) maintains proper pH and provides uniform crystal formation for consistent results.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What are the health effects of high sulfate in drinking water?</p>
+                            <p class="mt-2">A: High sulfate levels can cause diarrhea, dehydration, and gastrointestinal irritation, especially in sensitive individuals.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What is the WHO guideline for sulfate in drinking water?</p>
+                            <p class="mt-2">A: WHO suggests 250 mg/L as a taste threshold, though no health-based guideline is established.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: Why should the measurement be done within 5 minutes?</p>
+                            <p class="mt-2">A: The barium sulfate precipitate continues to grow and settle over time, affecting the turbidity reading accuracy.</p>
+                        </div>
+                    </div>
+                `
+            },
+            chloride: {
+                title: 'Chloride (Cl⁻) Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Chloride Analysis</h3>
+                    <p class="mb-4">Chloride determination is based on Mohr's method, which involves titration with silver nitrate in the presence of potassium chromate as an indicator. Silver chloride precipitate forms first, followed by silver chromate when all chloride is consumed.</p>
+                    <p class="mb-4">The endpoint is indicated by the appearance of reddish-brown silver chromate precipitate after all chloride has been precipitated as white silver chloride.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reactions:</strong><br>
+                        Cl⁻ + Ag⁺ → AgCl ↓ (white precipitate)<br>
+                        CrO₄²⁻ + 2Ag⁺ → Ag₂CrO₄ ↓ (reddish-brown precipitate)
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Chloride Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Chloride Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Take 100 mL of water sample in a conical flask</li>
+                        <li>Adjust pH to 7-10 using sodium hydroxide if necessary</li>
+                        <li>Add 1 mL of potassium chromate indicator solution</li>
+                        <li>Titrate with standardized 0.0141 N silver nitrate solution</li>
+                        <li>Add AgNO₃ dropwise while stirring continuously</li>
+                        <li>Continue until persistent reddish-brown color appears</li>
+                        <li>Record the volume of AgNO₃ used</li>
+                        <li>Perform blank titration with distilled water</li>
+                        <li>Calculate chloride concentration using titration formula</li>
+                        <li>Report results as mg/L Cl⁻</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Chloride Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Salinity Indicator:</strong> High chloride indicates saltwater intrusion or contamination</li>
+                        <li><strong>Taste Impact:</strong> Levels above 250 mg/L cause salty taste</li>
+                        <li><strong>Corrosion:</strong> Accelerates corrosion of metal pipes and fixtures</li>
+                        <li><strong>Sewage Contamination:</strong> Elevated levels may indicate sewage pollution</li>
+                        <li><strong>Industrial Pollution:</strong> High concentrations suggest industrial discharge</li>
+                        <li><strong>Natural Occurrence:</strong> Present in groundwater from rock salt dissolution</li>
+                        <li><strong>WHO Guidelines:</strong> 250 mg/L for taste acceptability</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Chloride Concentration</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Chloride (mg/L) = [(A - B) × N × 35.45 × 1000] / Sample volume (mL)
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>A = Volume of AgNO₃ used for sample (mL)</li>
+                            <li>B = Volume of AgNO₃ used for blank (mL)</li>
+                            <li>N = Normality of AgNO₃ solution (0.0141 N)</li>
+                            <li>35.45 = Molecular weight of chloride</li>
+                        </ul>
+                        <p class="mt-4"><strong>Example:</strong></p>
+                        <p class="bg-blue-50 p-3 rounded">
+                            If A = 15.2 mL, B = 0.1 mL, N = 0.0141, Sample = 100 mL<br>
+                            Chloride = [(15.2 - 0.1) × 0.0141 × 35.45 × 1000] / 100 = 75.4 mg/L
+                        </p>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Chloride Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What is Mohr's method?</p>
+                            <p class="mt-2">A: Mohr's method is a direct titration method for chloride determination using silver nitrate with potassium chromate as indicator.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: Why is potassium chromate used as an indicator?</p>
+                            <p class="mt-2">A: K₂CrO₄ forms a reddish-brown precipitate (Ag₂CrO₄) with excess silver ions after all chloride has been precipitated.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What pH range is required for this analysis?</p>
+                            <p class="mt-2">A: pH should be between 7-10. Acidic conditions interfere with chromate indicator, while high alkalinity causes silver hydroxide formation.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What are the sources of chloride in water?</p>
+                            <p class="mt-2">A: Natural sources include rock salt dissolution, seawater intrusion. Anthropogenic sources include sewage, industrial discharge, and road salt.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What is the WHO guideline for chloride in drinking water?</p>
+                            <p class="mt-2">A: WHO recommends 250 mg/L as the taste threshold, though no health-based guideline is established.</p>
+                        </div>
+                    </div>
+                `
+            },
+            conductivity: {
+                title: 'Electrical Conductivity Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Conductivity Measurement</h3>
+                    <p class="mb-4">Electrical conductivity measures the ability of water to conduct electric current, which is directly related to the concentration of dissolved ionic substances. Pure water has very low conductivity, while water with dissolved salts has higher conductivity.</p>
+                    <p class="mb-4">Conductivity is measured using a conductivity meter with electrodes that apply an alternating current and measure the resistance. The measurement is temperature-dependent and is usually reported at 25°C.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Relationship:</strong><br>
+                        Conductivity = 1 / Resistance<br>
+                        Units: μS/cm (microsiemens per centimeter) or mS/cm<br>
+                        Temperature coefficient: ~2% per °C
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Conductivity Measurement</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Conductivity Measurement Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Calibrate conductivity meter using standard KCl solutions</li>
+                        <li>Rinse electrode with distilled water and sample</li>
+                        <li>Immerse electrode completely in sample</li>
+                        <li>Allow temperature to equilibrate (2-3 minutes)</li>
+                        <li>Record conductivity reading and temperature</li>
+                        <li>If automatic temperature compensation is not available, apply correction</li>
+                        <li>Rinse electrode with distilled water between samples</li>
+                        <li>Store electrode in KCl solution when not in use</li>
+                        <li>Record results as μS/cm at 25°C</li>
+                        <li>Clean electrode regularly to maintain accuracy</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Conductivity Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Water Quality Indicator:</strong> Quick assessment of dissolved ionic content</li>
+                        <li><strong>Pollution Monitoring:</strong> Sudden changes indicate contamination</li>
+                        <li><strong>Treatment Efficiency:</strong> Monitors desalination and ion exchange processes</li>
+                        <li><strong>Salinity Assessment:</strong> Indicates saltwater intrusion in groundwater</li>
+                        <li><strong>Industrial Applications:</strong> Critical for boiler water and cooling systems</li>
+                        <li><strong>Agricultural Use:</strong> High conductivity affects crop irrigation</li>
+                        <li><strong>Regulatory Compliance:</strong> Many discharge permits specify conductivity limits</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Conductivity</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Temperature Correction Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            EC₂₅ = ECₜ / [1 + α(T - 25)]
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>EC₂₅ = Conductivity at 25°C</li>
+                            <li>ECₜ = Conductivity at temperature T</li>
+                            <li>α = Temperature coefficient (typically 0.02/°C)</li>
+                            <li>T = Measured temperature (°C)</li>
+                        </ul>
+                        <p class="mt-4"><strong>TDS Estimation:</strong></p>
+                        <p class="bg-blue-50 p-3 rounded">
+                            TDS (mg/L) ≈ Conductivity (μS/cm) × 0.5 to 0.7<br>
+                            (Factor depends on ionic composition)
+                        </p>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Conductivity Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What does electrical conductivity measure?</p>
+                            <p class="mt-2">A: Electrical conductivity measures the ability of water to conduct electric current, indicating the concentration of dissolved ions.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: Why is temperature correction important?</p>
+                            <p class="mt-2">A: Conductivity increases by about 2% per °C rise in temperature, so measurements must be corrected to 25°C for standardization.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What is the unit of conductivity?</p>
+                            <p class="mt-2">A: Conductivity is measured in microsiemens per centimeter (μS/cm) or millisiemens per centimeter (mS/cm).</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: How is conductivity related to TDS?</p>
+                            <p class="mt-2">A: TDS can be estimated as conductivity × 0.5-0.7, though the exact factor depends on the ionic composition of the water.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What is the conductivity of pure water?</p>
+                            <p class="mt-2">A: Pure water has very low conductivity (~0.055 μS/cm at 25°C) due to minimal ionization of water molecules.</p>
+                        </div>
+                    </div>
+                `
+            },
+            ph: {
+                title: 'pH Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of pH Measurement</h3>
+                    <p class="mb-4">pH measures the hydrogen ion concentration in water, indicating its acidity or alkalinity. The pH scale ranges from 0-14, where 7 is neutral, <7 is acidic, and >7 is alkaline.</p>
+                    <p class="mb-4">pH is measured using a glass electrode that develops a potential proportional to the hydrogen ion activity. The electrode system includes a glass electrode and a reference electrode.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Mathematical Relationship:</strong><br>
+                        pH = -log[H⁺]<br>
+                        At 25°C: pH + pOH = 14<br>
+                        Nernst equation: E = E° + (RT/nF)ln[H⁺]
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for pH Measurement</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: pH Measurement Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Calibrate pH meter using standard buffer solutions (pH 4, 7, 10)</li>
+                        <li>Rinse electrode with distilled water and blot dry</li>
+                        <li>Immerse electrode in sample ensuring complete submersion</li>
+                        <li>Allow reading to stabilize (1-2 minutes)</li>
+                        <li>Record pH value and temperature</li>
+                        <li>Rinse electrode between samples</li>
+                        <li>For accurate work, use fresh samples and minimize exposure to air</li>
+                        <li>Store electrode in pH 4 buffer or KCl solution</li>
+                        <li>Recalibrate regularly for accurate measurements</li>
+                        <li>Report pH to nearest 0.1 unit</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of pH Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Water Treatment:</strong> Critical for coagulation, disinfection, and corrosion control</li>
+                        <li><strong>Biological Processes:</strong> Affects microbial activity in biological treatment</li>
+                        <li><strong>Chemical Reactions:</strong> Influences precipitation and dissolution reactions</li>
+                        <li><strong>Corrosion Control:</strong> Low pH increases corrosivity of water</li>
+                        <li><strong>Health Effects:</strong> Extreme pH can cause eye and skin irritation</li>
+                        <li><strong>Aquatic Life:</strong> Most aquatic organisms require pH 6.5-8.5</li>
+                        <li><strong>WHO Guidelines:</strong> 6.5-8.5 for drinking water acceptability</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">pH Calculations and Relationships</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Basic pH Relationships:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            pH = -log[H⁺]<br>
+                            [H⁺] = 10⁻ᵖᴴ<br>
+                            pH + pOH = 14 (at 25°C)
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Buffer Calculations:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            pH = pKₐ + log([A⁻]/[HA])
+                        </p>
+                        <p class="mt-4"><strong>Examples:</strong></p>
+                        <div class="bg-blue-50 p-3 rounded">
+                            <p>If [H⁺] = 1 × 10⁻⁶ M, then pH = 6 (acidic)</p>
+                            <p>If pH = 8.5, then [H⁺] = 3.16 × 10⁻⁹ M (alkaline)</p>
+                            <p>If pH = 7.2, then pOH = 6.8</p>
+                        </div>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - pH Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What does pH stand for?</p>
+                            <p class="mt-2">A: pH stands for "potential of Hydrogen" or "power of Hydrogen," representing the negative logarithm of hydrogen ion concentration.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: Why is pH important in water treatment?</p>
+                            <p class="mt-2">A: pH affects coagulation efficiency, disinfection effectiveness, corrosion rates, and the solubility of metals and other substances.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What is the pH of pure water at 25°C?</p>
+                            <p class="mt-2">A: Pure water has a pH of 7.0 at 25°C, which is considered neutral.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: How does temperature affect pH measurement?</p>
+                            <p class="mt-2">A: pH is temperature-dependent. The neutral pH of water decreases with increasing temperature (6.14 at 100°C).</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What are buffer solutions?</p>
+                            <p class="mt-2">A: Buffer solutions resist pH changes when small amounts of acid or base are added. They contain weak acid-conjugate base pairs.</p>
+                        </div>
+                    </div>
+                `
+            },
+            turbidity: {
+                title: 'Turbidity Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Turbidity Measurement</h3>
+                    <p class="mb-4">Turbidity measures the cloudiness or haziness of water caused by suspended particles that scatter light. The measurement is based on the comparison of light scattered by the sample with light scattered by a standard reference suspension.</p>
+                    <p class="mb-4">Modern turbidimeters use nephelometric method, measuring light scattered at 90° to the incident beam. The intensity of scattered light is proportional to the turbidity of the sample.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Measurement Principle:</strong><br>
+                        Light scattering ∝ Particle concentration × Particle size<br>
+                        Units: NTU (Nephelometric Turbidity Units)<br>
+                        Standard: Formazin polymer suspension
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Turbidity Measurement</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Turbidity Measurement Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Calibrate turbidimeter using formazin standards (0.1, 1, 10, 100 NTU)</li>
+                        <li>Clean sample cell thoroughly with lint-free tissue</li>
+                        <li>Fill sample cell with well-mixed sample</li>
+                        <li>Remove air bubbles by gentle tapping</li>
+                        <li>Wipe outside of cell with clean, dry cloth</li>
+                        <li>Insert cell into turbidimeter and close lid</li>
+                        <li>Allow reading to stabilize and record value</li>
+                        <li>For high turbidity samples, dilute with turbidity-free water</li>
+                        <li>Clean cell between samples to prevent cross-contamination</li>
+                        <li>Report results as NTU</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Turbidity Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Aesthetic Quality:</strong> High turbidity makes water appear cloudy and unappetizing</li>
+                        <li><strong>Disinfection Efficiency:</strong> Particles can shield pathogens from disinfectants</li>
+                        <li><strong>Filtration Performance:</strong> Monitors filter effectiveness in treatment plants</li>
+                        <li><strong>Coagulation Control:</strong> Indicates optimal coagulant dosing</li>
+                        <li><strong>Health Indicator:</strong> May indicate presence of disease-causing organisms</li>
+                        <li><strong>WHO Guidelines:</strong> <1 NTU for drinking water, <4 NTU acceptable</li>
+                        <li><strong>Regulatory Compliance:</strong> Critical parameter for water treatment plants</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Turbidity Calculations</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>For Diluted Samples:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Turbidity (NTU) = Reading × Dilution Factor
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Dilution Factor:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Dilution Factor = (Sample Volume + Dilution Water) / Sample Volume
+                        </p>
+                        <p class="mt-4"><strong>Example:</strong></p>
+                        <div class="bg-blue-50 p-3 rounded">
+                            <p>If 10 mL sample + 90 mL turbidity-free water = 100 mL</p>
+                            <p>Dilution Factor = 100/10 = 10</p>
+                            <p>If diluted reading = 15 NTU, then actual turbidity = 15 × 10 = 150 NTU</p>
+                        </div>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Turbidity Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What causes turbidity in water?</p>
+                            <p class="mt-2">A: Turbidity is caused by suspended particles like clay, silt, organic matter, algae, and other microscopic organisms that scatter light.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: What is the principle of nephelometric measurement?</p>
+                            <p class="mt-2">A: Nephelometric method measures light scattered at 90° to the incident beam, which is proportional to the concentration of suspended particles.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What is formazin and why is it used?</p>
+                            <p class="mt-2">A: Formazin is a polymer suspension used as a primary standard for turbidity measurement because it provides reproducible and stable turbidity values.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What is the WHO guideline for turbidity in drinking water?</p>
+                            <p class="mt-2">A: WHO recommends turbidity should be less than 1 NTU for drinking water, with 4 NTU being acceptable in some circumstances.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: Why is low turbidity important for disinfection?</p>
+                            <p class="mt-2">A: Low turbidity ensures effective disinfection because particles can harbor pathogens and interfere with UV light or chemical disinfectants.</p>
+                        </div>
+                    </div>
+                `
+            },
+            hardness: {
+                title: 'Total Hardness Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Total Hardness Analysis</h3>
+                    <p class="mb-4">Total hardness is determined by complexometric titration using EDTA (Ethylenediaminetetraacetic acid). EDTA forms stable complexes with calcium and magnesium ions in alkaline solution. The endpoint is detected using Eriochrome Black T indicator.</p>
+                    <p class="mb-4">The indicator changes from wine red (metal-indicator complex) to blue (free indicator) when all hardness-causing ions are complexed with EDTA.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reactions:</strong><br>
+                        Ca²⁺ + EDTA⁴⁻ → Ca-EDTA²⁻<br>
+                        Mg²⁺ + EDTA⁴⁻ → Mg-EDTA²⁻<br>
+                        Metal-Indicator (wine red) + EDTA → Metal-EDTA + Indicator (blue)
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Total Hardness Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Total Hardness Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Take 50 mL of water sample in a conical flask</li>
+                        <li>Add 1-2 mL of buffer solution (pH 10)</li>
+                        <li>Add 2-3 drops of Eriochrome Black T indicator</li>
+                        <li>Solution should turn wine red color</li>
+                        <li>Titrate with standardized 0.01 M EDTA solution</li>
+                        <li>Add EDTA dropwise while stirring continuously</li>
+                        <li>Continue until color changes from wine red to blue</li>
+                        <li>Record the volume of EDTA used</li>
+                        <li>Perform blank titration if necessary</li>
+                        <li>Calculate hardness as mg/L CaCO₃</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Total Hardness Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Scale Formation:</strong> Hard water causes scale deposits in pipes and appliances</li>
+                        <li><strong>Soap Consumption:</strong> Reduces soap effectiveness, increases consumption</li>
+                        <li><strong>Industrial Impact:</strong> Affects boiler efficiency and heat transfer</li>
+                        <li><strong>Health Aspects:</strong> Some studies suggest cardiovascular benefits of moderate hardness</li>
+                        <li><strong>Taste and Appearance:</strong> Very soft water may taste flat, very hard water bitter</li>
+                        <li><strong>Corrosion:</strong> Very soft water can be corrosive to metal pipes</li>
+                        <li><strong>WHO Guidelines:</strong> No health-based guideline, but 100-300 mg/L acceptable</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Total Hardness</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Formula:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Total Hardness (mg/L as CaCO₃) = (V × M × 50,000) / Sample Volume (mL)
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>V = Volume of EDTA used (mL)</li>
+                            <li>M = Molarity of EDTA solution (0.01 M)</li>
+                            <li>50,000 = Conversion factor (MW of CaCO₃ × 1000)</li>
+                        </ul>
+                        <p class="mt-4"><strong>Hardness Classification:</strong></p>
+                        <div class="bg-blue-50 p-3 rounded">
+                            <p>Soft: 0-60 mg/L CaCO₃</p>
+                            <p>Moderately Hard: 61-120 mg/L CaCO₃</p>
+                            <p>Hard: 121-180 mg/L CaCO₃</p>
+                            <p>Very Hard: >180 mg/L CaCO₃</p>
+                        </div>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Total Hardness Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What causes hardness in water?</p>
+                            <p class="mt-2">A: Hardness is primarily caused by dissolved calcium and magnesium ions, with minor contributions from iron, manganese, and other divalent cations.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: What is the difference between temporary and permanent hardness?</p>
+                            <p class="mt-2">A: Temporary hardness is due to bicarbonates and can be removed by boiling. Permanent hardness is due to sulfates and chlorides and cannot be removed by boiling.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: Why is EDTA used in hardness determination?</p>
+                            <p class="mt-2">A: EDTA forms stable 1:1 complexes with calcium and magnesium ions regardless of their concentration ratio, making it ideal for total hardness measurement.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: What is the role of buffer solution in this analysis?</p>
+                            <p class="mt-2">A: Buffer solution maintains pH at 10, which is optimal for EDTA complexation and indicator color change.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: How can water hardness be reduced?</p>
+                            <p class="mt-2">A: Hardness can be reduced by ion exchange, lime-soda softening, reverse osmosis, or distillation.</p>
+                        </div>
+                    </div>
+                `
+            },
+            alkalinity: {
+                title: 'Alkalinity Analysis',
+                principle: `
+                    <h3 class="text-2xl font-bold mb-4">Principle of Alkalinity Analysis</h3>
+                    <p class="mb-4">Alkalinity measures the capacity of water to neutralize acids, primarily due to bicarbonates, carbonates, and hydroxides. It is determined by titration with standardized acid to specific pH endpoints.</p>
+                    <p class="mb-4">Two endpoints are commonly used: pH 8.3 (phenolphthalein alkalinity) and pH 4.5 (total alkalinity). The difference indicates the type and concentration of alkaline species present.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <strong>Chemical Reactions:</strong><br>
+                        OH⁻ + H⁺ → H₂O<br>
+                        CO₃²⁻ + H⁺ → HCO₃⁻<br>
+                        HCO₃⁻ + H⁺ → H₂CO₃ → H₂O + CO₂
+                    </div>
+                `,
+                procedure: `
+                    <h3 class="text-2xl font-bold mb-6">Procedure for Alkalinity Analysis</h3>
+                    
+                    <!-- Video Section -->
+                    <div class="bg-gray-100 rounded-lg p-6 mb-6">
+                        <h4 class="text-lg font-semibold mb-4 text-gray-800">📹 Instructional Video</h4>
+                        <div class="bg-gray-200 rounded-lg p-8 text-center border-2 border-dashed border-gray-400">
+                            <div class="text-4xl mb-4">🎬</div>
+                            <p class="text-gray-600 mb-2">Video: Alkalinity Analysis Demonstration</p>
+                            <p class="text-sm text-gray-500">Duration: ~2 minutes</p>
+                            <p class="text-xs text-gray-400 mt-4">Video placeholder - Replace with actual video embed code</p>
+                        </div>
+                    </div>
+
+                    <h4 class="text-lg font-semibold mb-4 text-gray-800">Step-by-Step Procedure:</h4>
+                    <ol class="list-decimal list-inside space-y-3">
+                        <li>Take 100 mL of water sample in a conical flask</li>
+                        <li>Add 2-3 drops of phenolphthalein indicator</li>
+                        <li>If pink color appears, titrate with 0.02 N H₂SO₄ until colorless</li>
+                        <li>Record volume as V₁ (phenolphthalein alkalinity)</li>
+                        <li>Add 2-3 drops of methyl orange indicator to same sample</li>
+                        <li>Continue titration until color changes to orange-red</li>
+                        <li>Record total volume of acid used as V₂</li>
+                        <li>Calculate phenolphthalein alkalinity and total alkalinity</li>
+                        <li>Express results as mg/L CaCO₃</li>
+                        <li>Determine alkalinity types from the ratio</li>
+                    </ol>
+                `,
+                significance: `
+                    <h3 class="text-2xl font-bold mb-4">Significance of Alkalinity Analysis</h3>
+                    <ul class="list-disc list-inside space-y-3">
+                        <li><strong>Buffer Capacity:</strong> Indicates water's ability to resist pH changes</li>
+                        <li><strong>Corrosion Control:</strong> Adequate alkalinity prevents pipe corrosion</li>
+                        <li><strong>Coagulation:</strong> Affects coagulant dosing and pH adjustment</li>
+                        <li><strong>Biological Treatment:</strong> Provides buffering for biological processes</li>
+                        <li><strong>Boiler Water:</strong> High alkalinity can cause caustic embrittlement</li>
+                        <li><strong>Natural Indicator:</strong> Reflects geological formations in watershed</li>
+                        <li><strong>Treatment Design:</strong> Important for chemical dosing calculations</li>
+                    </ul>
+                `,
+                calculation: `
+                    <h3 class="text-2xl font-bold mb-4">Calculation for Alkalinity</h3>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <p class="mb-4"><strong>Formulas:</strong></p>
+                        <p class="text-lg font-mono bg-white p-3 rounded border">
+                            Phenolphthalein Alkalinity = (V₁ × N × 50,000) / Sample Volume<br>
+                            Total Alkalinity = (V₂ × N × 50,000) / Sample Volume
+                        </p>
+                        <p class="mt-4 mb-4"><strong>Where:</strong></p>
+                        <ul class="list-disc list-inside space-y-2">
+                            <li>V₁ = Volume of acid for phenolphthalein endpoint (mL)</li>
+                            <li>V₂ = Total volume of acid used (mL)</li>
+                            <li>N = Normality of acid (0.02 N)</li>
+                            <li>50,000 = Conversion factor</li>
+                        </ul>
+                        <p class="mt-4"><strong>Alkalinity Types:</strong></p>
+                        <div class="bg-blue-50 p-3 rounded">
+                            <p>If P = 0: Only HCO₃⁻ present</p>
+                            <p>If P = T: Only OH⁻ present</p>
+                            <p>If P = T/2: Only CO₃²⁻ present</p>
+                            <p>If P < T/2: HCO₃⁻ and CO₃²⁻ present</p>
+                        </div>
+                    </div>
+                `,
+                viva: `
+                    <h3 class="text-2xl font-bold mb-4">Viva Questions - Alkalinity Analysis</h3>
+                    <div class="space-y-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q1: What is alkalinity?</p>
+                            <p class="mt-2">A: Alkalinity is the capacity of water to neutralize acids, primarily due to bicarbonates, carbonates, and hydroxides.</p>
+                        </div>
+                        <div class="bg-green-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q2: Why are two different endpoints used?</p>
+                            <p class="mt-2">A: pH 8.3 endpoint detects OH⁻ and half of CO₃²⁻, while pH 4.5 endpoint measures total alkalinity including all HCO₃⁻.</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q3: What causes natural alkalinity in water?</p>
+                            <p class="mt-2">A: Natural alkalinity comes from dissolution of carbonate rocks (limestone, dolomite) and atmospheric CO₂ interaction with water.</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q4: How does alkalinity affect water treatment?</p>
+                            <p class="mt-2">A: Alkalinity affects coagulation pH, chemical dosing requirements, and provides buffering capacity for biological treatment processes.</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg">
+                            <p class="font-semibold">Q5: What is the relationship between alkalinity and hardness?</p>
+                            <p class="mt-2">A: In natural waters, alkalinity and hardness are often related since both come from carbonate minerals, but they measure different properties.</p>
+                        </div>
+                    </div>
+                `
+            }
+        };
+
+        function showHomePage() {
+            document.getElementById('homePage').classList.remove('hidden');
+            document.getElementById('parametersPage').classList.add('hidden');
+            document.getElementById('parameterDetailsPage').classList.add('hidden');
+        }
+
+        function showParametersPage() {
+            document.getElementById('homePage').classList.add('hidden');
+            document.getElementById('parametersPage').classList.remove('hidden');
+            document.getElementById('parameterDetailsPage').classList.add('hidden');
+            document.getElementById('parametersPage').classList.add('fade-in');
+        }
+
+        function showParameterDetails(parameter) {
+            currentParameter = parameter;
+            document.getElementById('parametersPage').classList.add('hidden');
+            document.getElementById('parameterDetailsPage').classList.remove('hidden');
+            document.getElementById('parameterTitle').textContent = parameterData[parameter].title;
+            document.getElementById('detailContent').innerHTML = '<p class="text-lg text-gray-600">Select a section above to view detailed information about this parameter.</p>';
+            
+            // Reset all detail buttons
+            const buttons = document.querySelectorAll('.detail-btn');
+            buttons.forEach(btn => btn.classList.remove('bg-opacity-50'));
+        }
+
+        function showDetail(detailType) {
+            const content = parameterData[currentParameter][detailType];
+            document.getElementById('detailContent').innerHTML = content;
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.detail-btn');
+            buttons.forEach(btn => btn.classList.remove('bg-opacity-50'));
+            event.target.classList.add('bg-opacity-50');
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969ff0a802547e53',t:'MTc1NDMzMDI3Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
